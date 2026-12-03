@@ -1,0 +1,15 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfplan
+override.tf
+override.tf.json
+*.auto.tfvars
+secrets.tfvars
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
