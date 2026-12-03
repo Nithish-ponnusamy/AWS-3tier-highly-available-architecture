@@ -24,7 +24,7 @@ resource "aws_db_instance" "this" {
   db_subnet_group_name   = aws_db_subnet_group.this.name
   vpc_security_group_ids = [var.db_sg_id]
 
-  backup_retention_period = var.backup_retention
+  backup_retention_period = 1
   skip_final_snapshot     = true
   deletion_protection     = false
 }

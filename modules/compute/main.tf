@@ -106,7 +106,7 @@ resource "aws_lb_target_group" "app" {
 # ---------- HTTPS (only when a domain is set) ----------
 data "aws_route53_zone" "this" {
   count        = local.https ? 1 : 0
-  name         = var.hosted_zone_name
+  name         = var.domain_name
   private_zone = false
 }
 
