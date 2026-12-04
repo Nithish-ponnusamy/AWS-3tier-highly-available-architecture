@@ -37,9 +37,25 @@ jobs:
       - name: Format check
         run: terraform fmt -check -recursive
 
+      # Removes hidden spaces, new lines and quotes from the secret, then checks the format.
+      # The value itself is never printed.
+      - name: Clean role ARN
+        id: arn
+        shell: bash
+        env:
+          RAW: ${{ secrets.AWS_ROLE_ARN }}
+        run: |
+          CLEAN=$(printf '%s' "$RAW" | tr -d '[:space:]"')
+          echo "ARN length: ${#CLEAN}"
+          if [[ ! "$CLEAN" =~ ^arn:aws:iam::[0-9]{12}:role/[A-Za-z0-9+=,.@_-]+$ ]]; then
+            echo "::error::AWS_ROLE_ARN is missing or not a valid role ARN. Save it under Settings > Secrets and variables > Actions > Repository secrets."
+            exit 1
+          fi
+          echo "value=$CLEAN" >> "$GITHUB_OUTPUT"
+
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          role-to-assume: ${{ steps.arn.outputs.value }}
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Init
